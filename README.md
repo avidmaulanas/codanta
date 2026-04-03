@@ -116,8 +116,8 @@ Use `bundle exec kamal setup` only for the first deployment or when Kamal infras
 
 After deploy completes, verify:
 
-- `https://your-app-host.example` loads successfully
-- `https://your-app-host.example/up` returns the Rails health check
+- `https://codanta.cloud` loads successfully
+- `https://codanta.cloud/up` returns the Rails health check
 - app data persists across container restarts because SQLite is stored in the Docker volume `codanta_storage`
 
 ### 7. Useful commands

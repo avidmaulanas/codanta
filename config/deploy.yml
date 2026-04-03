@@ -1,5 +1,5 @@
 service: codanta
-image: ghcr.io/avidmaulanas/codanta
+image: avidmaulanas/codanta
 
 servers:
   web:
@@ -10,7 +10,7 @@ ssh:
 
 proxy:
   ssl: true
-  host: vps.avid.id
+  host: codanta.cloud
   healthcheck:
     path: /up
     interval: 5
@@ -24,7 +24,7 @@ registry:
 
 env:
   clear:
-    APP_HOST: vps.avid.id
+    APP_HOST: codanta.cloud
     APP_PROTOCOL: https
     FORCE_SSL: "1"
     RAILS_LOG_TO_STDOUT: "1"
