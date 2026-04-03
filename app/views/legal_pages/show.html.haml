@@ -1,0 +1,27 @@
+- content_for :title, @document.title
+- content_for :public_document, true
+
+%div{class: "mx-auto max-w-4xl space-y-8"}
+  %div{class: "space-y-3"}
+    %p{class: "ui-page-kicker"}= @document.kicker
+    %h1{class: "ui-page-title-xl"}= @document.title
+    %p{class: "ui-page-copy-lg max-w-3xl"}= @document.summary
+    %p{class: "ui-hint"} Effective date: #{@document.effective_on.strftime("%d %B %Y")}
+
+  %div{class: "ui-panel space-y-8 p-8 md:p-10"}
+    - @document.sections.each do |section|
+      %section{class: "space-y-4"}
+        %div{class: "space-y-3"}
+          %h2{class: "ui-legal-section-title"}= section.heading
+          - section.paragraphs.each do |paragraph|
+            %p{class: "ui-legal-copy"}= paragraph
+        - if section.bullets.any?
+          %ul{class: "ui-legal-list"}
+            - section.bullets.each do |bullet|
+              %li= bullet
+
+  %div{class: "flex flex-wrap items-center gap-3"}
+    = link_to "Terms of Service", terms_of_service_path, class: "ui-btn ui-btn-secondary"
+    = link_to "Privacy Policy", privacy_policy_path, class: "ui-btn ui-btn-secondary"
+    - unless authenticated?
+      = link_to "Back to sign in", login_path, class: "ui-btn ui-btn-primary"

@@ -1,0 +1,87 @@
+terms_of_service:
+  title: Terms of Service
+  kicker: Legal
+  effective_on: 2026-04-03
+  summary: These terms govern access to Codanta, a personal code snippet management service for saving, organizing, previewing, and reusing development content.
+  sections:
+    - heading: Service scope
+      paragraphs:
+        - Codanta is provided as a hosted software service for managing code snippets, notes, commands, templates, and related developer content.
+        - The service is intended for lawful business or personal development use. You are responsible for how you use the platform and for the material you store in it.
+    - heading: Accounts and access
+      paragraphs:
+        - You are responsible for maintaining the confidentiality of your login credentials and for all activity performed through your account.
+        - You must provide accurate account information and keep it current. You may not attempt to access another user's data or interfere with the security of the service.
+      bullets:
+        - Keep your password private and reasonably secure.
+        - Use the service only through your own authorized account.
+        - Notify the operator promptly if you suspect unauthorized access.
+    - heading: Acceptable use
+      paragraphs:
+        - You may not use Codanta to store, transmit, or organize unlawful, infringing, malicious, deceptive, or abusive material.
+        - You may not use the service to distribute malware, attack systems, scrape protected data, or bypass access controls.
+      bullets:
+        - Do not upload content that violates intellectual property or privacy rights.
+        - Do not attempt to disrupt performance, stability, or availability.
+        - Do not automate abusive sign-up, login, or recovery activity.
+    - heading: Your content
+      paragraphs:
+        - You retain ownership of the content you submit to Codanta. You grant the service only the limited rights necessary to host, process, back up, and display that content for account functionality.
+        - You are responsible for ensuring that the content you store does not violate applicable law, contractual obligations, or third-party rights.
+    - heading: Service operations
+      paragraphs:
+        - The operator may update, maintain, suspend, or improve the service from time to time. Reasonable efforts may be made to preserve availability, but uninterrupted service is not guaranteed.
+        - Security controls, rate limits, content protections, and abuse-prevention measures may be applied where necessary to protect the service and its users.
+    - heading: Termination
+      paragraphs:
+        - You may stop using the service at any time. The operator may suspend or terminate access if these terms are violated, if the service is abused, or if continued access creates operational or legal risk.
+        - Deleting an account may remove associated snippets, categories, tags, sessions, and related application data.
+    - heading: Disclaimers and liability
+      paragraphs:
+        - Codanta is provided on an as-available and as-is basis. To the maximum extent permitted by applicable law, the service is provided without warranties of uninterrupted availability, fitness for a particular purpose, or non-infringement.
+        - To the maximum extent permitted by applicable law, the operator will not be liable for indirect, incidental, special, consequential, or data-loss damages arising from use of the service.
+    - heading: Changes to these terms
+      paragraphs:
+        - These terms may be updated to reflect operational, legal, or product changes. Continued use of the service after an updated effective date constitutes acceptance of the revised terms.
+
+privacy_policy:
+  title: Privacy Policy
+  kicker: Legal
+  effective_on: 2026-04-03
+  summary: This policy explains what information Codanta processes, why it is processed, and how account and operational data are handled for this developer tool.
+  sections:
+    - heading: Information collected
+      paragraphs:
+        - Codanta processes account information you provide directly, such as your email address and authentication credentials.
+        - The service also processes user-generated application data, including snippets, categories, tags, filenames, descriptions, favorites, and related metadata.
+      bullets:
+        - Authentication and session data
+        - Snippet library content and organizational metadata
+        - Technical request data such as IP address, browser details, and timestamps needed for security and operations
+    - heading: How information is used
+      paragraphs:
+        - Information is used to authenticate accounts, deliver the core snippet-management functionality, protect the service, and support normal operational maintenance.
+        - Data may also be used to investigate abuse, apply rate limits, debug issues, and maintain service reliability.
+    - heading: Legal and operational basis
+      paragraphs:
+        - Information is processed because it is necessary to operate the service you request, maintain account security, and protect the integrity of the application environment.
+        - Where required, information may also be processed to comply with legal obligations or legitimate operational interests such as fraud prevention and system administration.
+    - heading: Data sharing
+      paragraphs:
+        - Codanta is not designed as an advertising platform, and account data is not processed for ad targeting.
+        - Information may be shared only with infrastructure or service providers reasonably required to host, secure, deliver, or maintain the application, or when disclosure is required by law.
+    - heading: Data retention
+      paragraphs:
+        - Account and application data are retained for as long as needed to operate the service, maintain security records, resolve disputes, and satisfy legal or operational requirements.
+        - When an account is deleted, related data may be removed from active systems, subject to reasonable backup retention and technical constraints.
+    - heading: Security measures
+      paragraphs:
+        - Codanta uses reasonable administrative and technical measures to protect account access, session integrity, and hosted application data.
+        - No method of storage or transmission is guaranteed to be completely secure, so you should avoid storing secrets or highly sensitive regulated data unless the service is explicitly designed for that purpose.
+    - heading: Your choices
+      paragraphs:
+        - You can manage or remove your content from within the application where those controls are provided.
+        - You may stop using the service at any time and may request account deletion through the available product controls.
+    - heading: Policy updates
+      paragraphs:
+        - This policy may be updated to reflect changes in the service, infrastructure, or legal requirements. Continued use after an updated effective date indicates acceptance of the revised policy.

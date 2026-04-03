@@ -6,6 +6,8 @@ Rails.application.routes.draw do
   get "login", to: "sessions#new", as: :login
   post "login", to: "sessions#create"
   delete "logout", to: "sessions#destroy", as: :logout
+  get "terms-of-service", to: "legal_pages#terms", as: :terms_of_service
+  get "privacy-policy", to: "legal_pages#privacy", as: :privacy_policy
   resource :account, only: %i[show update destroy]
   resources :passwords, param: :token, only: %i[new create edit update]
   resources :snippets do

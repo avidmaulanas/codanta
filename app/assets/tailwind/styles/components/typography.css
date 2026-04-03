@@ -35,4 +35,17 @@
   .ui-hint {
     @apply text-xs leading-5 text-stone-500;
   }
+
+  .ui-legal-section-title {
+    @apply text-xl font-semibold tracking-tight text-stone-950 dark:text-white;
+  }
+
+  .ui-legal-copy {
+    @apply text-sm leading-7 text-stone-600 dark:text-stone-300;
+  }
+
+  .ui-legal-list {
+    @apply space-y-2 pl-5 text-sm leading-7 text-stone-600 marker:text-stone-400 dark:text-stone-300;
+    list-style-type: disc;
+  }
 }
