@@ -31,7 +31,7 @@
                 = link_to account_path, class: "ui-menu-link" do
                   = app_icon(:user, classes: "h-4 w-4")
                   %span Account settings
-                = button_to session_path, method: :delete, class: "ui-menu-link" do
+                = button_to logout_path, method: :delete, class: "ui-menu-link" do
                   = app_icon(:logout, classes: "h-4 w-4")
                   %span Logout
       = form_with url: snippets_path, method: :get, class: "order-3 flex-1 lg:order-none lg:max-w-2xl" do |form|
@@ -64,6 +64,6 @@
               = link_to account_path, class: "ui-menu-link" do
                 = app_icon(:user, classes: "h-4 w-4")
                 %span Account settings
-              = button_to session_path, method: :delete, class: "ui-menu-link" do
+              = button_to logout_path, method: :delete, class: "ui-menu-link" do
                 = app_icon(:logout, classes: "h-4 w-4")
                 %span Logout

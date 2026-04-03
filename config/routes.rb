@@ -1,9 +1,11 @@
 Rails.application.routes.draw do
   root "dashboard#show"
 
-  get "sign_up", to: "registrations#new"
-  resource :registration, only: :create
-  resource :session, only: %i[new create destroy]
+  get "register", to: "registrations#new", as: :register
+  post "register", to: "registrations#create"
+  get "login", to: "sessions#new", as: :login
+  post "login", to: "sessions#create"
+  delete "logout", to: "sessions#destroy", as: :logout
   resource :account, only: %i[show update destroy]
   resources :passwords, param: :token, only: %i[new create edit update]
   resources :snippets do

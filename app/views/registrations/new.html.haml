@@ -6,7 +6,7 @@
     %p{class: "ui-page-copy-lg"}
       Store reusable snippets, search efficiently, and preview supported content with confidence.
   %div{class: "ui-panel-muted p-6"}
-    = form_with model: @user, url: registration_path, class: "space-y-5" do |form|
+    = form_with model: @user, url: register_path, class: "space-y-5" do |form|
       = bot_protection_fields(:registration)
       = render "shared/form_errors", resource: @user
       %div{class: "space-y-2"}
@@ -22,4 +22,4 @@
       = form.submit "Create account", class: "ui-btn w-full bg-stone-950 px-4 py-3 text-sm font-semibold text-white hover:bg-stone-800"
   %p{class: "text-sm text-stone-600"}
     Already have an account?
-    = link_to "Sign in", new_session_path, class: "font-semibold text-stone-700 hover:text-stone-950"
+    = link_to "Sign in", login_path, class: "font-semibold text-stone-700 hover:text-stone-950"

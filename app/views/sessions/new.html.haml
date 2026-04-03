@@ -5,17 +5,17 @@
     %h1{class: "ui-page-title-xl"} Welcome back.
     %p{class: "ui-page-copy-lg"} Access your snippet library and keep coding momentum.
   %div{class: "ui-panel-muted p-6"}
-    = form_with url: session_path, class: "space-y-5" do |form|
+    = form_with url: login_path, class: "space-y-5" do |form|
       = bot_protection_fields(:session)
       %div{class: "space-y-2"}
         = form.label :email_address, class: "ui-label"
         = form.email_field :email_address, autofocus: true, placeholder: "Enter your work email", class: "ui-input-auth"
       %div{class: "space-y-2"}
-        %div{class: "flex items-center justify-between"}
-          = form.label :password, class: "ui-label"
-          = link_to "Forgot password?", new_password_path, class: "text-sm font-medium text-stone-600 hover:text-stone-900"
+        = form.label :password, class: "ui-label"
         = form.password_field :password, placeholder: "Enter your account password", class: "ui-input-auth"
+        %div{class: "flex justify-end"}
+          = link_to "Forgot password?", new_password_path, class: "ui-hint font-medium text-stone-600 hover:text-stone-900"
       = form.submit "Sign in", class: "ui-btn w-full bg-stone-950 px-4 py-3 text-sm font-semibold text-white hover:bg-stone-800"
   %p{class: "text-sm text-stone-600"}
     Need an account?
-    = link_to "Create one", sign_up_path, class: "font-semibold text-stone-700 hover:text-stone-950"
+    = link_to "Create one", register_path, class: "font-semibold text-stone-700 hover:text-stone-950"

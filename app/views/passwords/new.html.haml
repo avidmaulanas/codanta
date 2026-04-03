@@ -12,4 +12,4 @@
         = form.email_field :email_address, autofocus: true, placeholder: "Enter your account email", class: "ui-input-auth"
       = form.submit "Send reset link", class: "ui-btn w-full bg-stone-950 px-4 py-3 text-sm font-semibold text-white hover:bg-stone-800"
   %p{class: "text-sm text-stone-600"}
-    = link_to "Back to sign in", new_session_path, class: "font-semibold text-stone-700 hover:text-stone-950"
+    = link_to "Back to sign in", login_path, class: "font-semibold text-stone-700 hover:text-stone-950"

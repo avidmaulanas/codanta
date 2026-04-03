@@ -22,7 +22,7 @@ class AccountsController < ApplicationController
     current_user.destroy!
     Current.session = nil
     cookies.delete(:session_id)
-    redirect_to new_session_path, notice: "Account deleted.", status: :see_other
+    redirect_to login_path, notice: "Account deleted.", status: :see_other
   end
 
   private
