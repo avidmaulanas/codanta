@@ -1,0 +1,16 @@
+%div{class: "ui-panel p-5 transition hover:border-sky-200 hover:bg-sky-50/70 dark:hover:border-sky-200/20 dark:hover:bg-sky-200/5"}
+  %div{class: "flex items-start justify-between gap-3"}
+    %div
+      %p{class: "ui-page-kicker text-xs"}= snippet_language_label(snippet)
+      %h3{class: "mt-2 text-lg font-semibold text-stone-950 dark:text-white"}= link_to snippet.title, snippet_path(snippet), class: "hover:text-stone-700 dark:hover:text-stone-200"
+    = button_to(snippet.favorite? ? "★" : "☆", toggle_favorite_snippet_path(snippet), method: :patch, class: "ui-btn ui-btn-warning rounded-full px-3 py-1")
+  - if snippet.description.present?
+    %p{class: "mt-3 line-clamp-2 ui-page-copy"}= snippet.description
+  %div{class: "mt-4 flex flex-wrap items-center gap-2 text-xs text-stone-500 dark:text-stone-400"}
+    - if snippet.category.present?
+      = link_to snippet.category.name, snippets_path(category_id: snippet.category_id), class: "ui-chip"
+    - snippet.tags.limit(4).each do |tag|
+      = link_to "##{tag.name}", tag_path(tag), class: "ui-chip-soft font-tag-heading tracking-tight"
+  %div{class: "mt-5 flex items-center justify-between text-xs text-stone-500"}
+    %span= pretty_timestamp(snippet.updated_at)
+    %button{class: "ui-chip", "data-copy-text" => snippet.content, "data-copy-label" => "Copy"} Copy

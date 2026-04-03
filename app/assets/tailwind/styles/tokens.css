@@ -1,0 +1,8 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Keep the design tokens centralized so the UI stays visually consistent. */
+@theme {
+  --font-sans: "Instrument Sans", "Geist", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
+  --font-tag-heading: "Space Grotesk", "Instrument Sans", ui-sans-serif, sans-serif;
+}

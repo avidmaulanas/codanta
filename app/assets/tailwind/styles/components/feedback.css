@@ -1,0 +1,13 @@
+@layer components {
+  .ui-flash {
+    @apply mb-4 rounded-xl border px-4 py-3 text-sm font-medium;
+  }
+
+  .ui-flash-notice {
+    @apply border-sky-200/60 bg-sky-100/90 text-sky-900 dark:border-sky-200/20 dark:bg-sky-200/10 dark:text-sky-50;
+  }
+
+  .ui-flash-alert {
+    @apply border-amber-300/40 bg-amber-100/80 text-amber-900 dark:border-amber-300/20 dark:bg-amber-300/10 dark:text-amber-50;
+  }
+}

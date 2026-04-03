@@ -1,0 +1,6 @@
+- content_for :title, "New category"
+%div
+  %h1{class: "ui-page-title"} Create category
+  %p{class: "ui-page-copy mt-2"} Add a grouping label for related snippets.
+  %div{class: "mt-6"}
+    = render "form", category: @category

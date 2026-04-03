@@ -1,0 +1,31 @@
+- content_for :title, "Account"
+%div{class: "space-y-8"}
+  %div{class: "space-y-3"}
+    %p{class: "ui-page-kicker"} Account
+    %h1{class: "ui-page-title"} Manage your account
+    %p{class: "ui-page-copy"} Update your password or permanently remove your account.
+
+  %div{class: "grid gap-8 lg:grid-cols-2"}
+    %section{class: "space-y-5"}
+      %div
+        %h2{class: "text-xl font-semibold text-stone-950 dark:text-white"} Password
+        %p{class: "mt-2 ui-page-copy"} Use your current password to confirm the change.
+      = form_with url: account_path, method: :patch, scope: :account, class: "space-y-5" do |form|
+        %div{class: "space-y-2"}
+          = form.label :current_password, class: "ui-label"
+          = form.password_field :current_password, placeholder: "Enter current password", class: "ui-input"
+        %div{class: "space-y-2"}
+          = form.label :password, "New password", class: "ui-label"
+          = form.password_field :password, placeholder: "Choose a new password", class: "ui-input"
+        %div{class: "space-y-2"}
+          = form.label :password_confirmation, class: "ui-label"
+          = form.password_field :password_confirmation, placeholder: "Repeat the new password", class: "ui-input"
+        = form.submit "Update password", class: "ui-btn ui-btn-primary"
+
+    %section{class: "space-y-5"}
+      %div
+        %h2{class: "text-xl font-semibold text-stone-950 dark:text-white"} Delete account
+        %p{class: "mt-2 ui-page-copy"} This removes your account, snippets, categories, tags, and active sessions.
+      %div{class: "ui-panel-danger p-5"}
+        %p{class: "text-sm leading-6 text-rose-900 dark:text-rose-100"} This action cannot be undone.
+        = button_to "Delete account", account_path, method: :delete, form: { data: { confirm: "Delete your account permanently?" } }, class: "ui-btn ui-btn-danger mt-4"

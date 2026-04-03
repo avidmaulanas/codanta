@@ -1,0 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap");
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/components/typography.css";
+@import "./styles/components/surfaces.css";
+@import "./styles/components/forms.css";
+@import "./styles/components/buttons.css";
+@import "./styles/components/metadata.css";
+@import "./styles/components/feedback.css";
+@import "./styles/components/tables.css";
+@import "./styles/components/pagination.css";

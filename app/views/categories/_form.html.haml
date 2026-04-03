@@ -1,0 +1,6 @@
+= form_with model: category, class: "space-y-4" do |form|
+  = render "shared/form_errors", resource: category
+  %div{class: "space-y-2"}
+    = form.label :name, class: "ui-label"
+    = form.text_field :name, placeholder: "Rails", class: "ui-input"
+  = form.submit category.persisted? ? "Update category" : "Create category", class: "ui-btn ui-btn-primary"

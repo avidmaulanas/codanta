@@ -1,0 +1,48 @@
+- categories = current_user.categories.order(:name).limit(8)
+- tags = current_user.tags.alphabetical.limit(10)
+%div{class: "ui-panel p-5 shadow-xl dark:shadow-black/20"}
+  %div{class: "space-y-2 border-b border-stone-200 pb-5 dark:border-white/10"}
+    %p{class: "text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-300"} Main menu
+    %h2{class: "text-lg font-semibold text-stone-950 dark:text-white"} Workspace
+    %p{class: "text-sm leading-6 text-stone-600 dark:text-stone-400"} Manage reusable snippets, favorites, and tagged references from one place.
+  %nav{class: "mt-5 space-y-1"}
+    = link_to root_path, class: nav_link_classes(root_path) do
+      %span{class: "flex items-center gap-3"}
+        = app_icon(:dashboard, classes: "h-5 w-5")
+        %span Dashboard
+      = app_icon(:chevron_right, classes: "h-4 w-4 opacity-60")
+    = link_to snippets_path, class: nav_link_classes(snippets_path) do
+      %span{class: "flex items-center gap-3"}
+        = app_icon(:snippets, classes: "h-5 w-5")
+        %span All snippets
+      = app_icon(:chevron_right, classes: "h-4 w-4 opacity-60")
+    = link_to favorites_snippets_path, class: nav_link_classes(favorites_snippets_path) do
+      %span{class: "flex items-center gap-3"}
+        = app_icon(:favorites, classes: "h-5 w-5")
+        %span Favorites
+      = app_icon(:chevron_right, classes: "h-4 w-4 opacity-60")
+    = link_to categories_path, class: nav_link_classes(categories_path) do
+      %span{class: "flex items-center gap-3"}
+        = app_icon(:categories, classes: "h-5 w-5")
+        %span Categories
+      = app_icon(:chevron_right, classes: "h-4 w-4 opacity-60")
+  %div{class: "mt-8 border-t border-stone-200 pt-6 dark:border-white/10"}
+    %p{class: "px-2 text-xs font-semibold uppercase tracking-widest text-stone-500"} Quick categories
+    %div{class: "mt-3 space-y-1"}
+      - if categories.any?
+        - categories.each do |category|
+          = link_to snippets_path(category_id: category.id), class: "flex items-center justify-between rounded-xl px-2.5 py-1.5 text-sm text-stone-700 transition hover:bg-sky-50 hover:text-sky-700 dark:text-stone-300 dark:hover:bg-sky-200/10 dark:hover:text-sky-100" do
+            %span{class: "flex min-w-0 items-center gap-2.5"}
+              = app_icon(:categories, classes: "h-3.5 w-3.5 shrink-0 text-stone-500")
+              %span{class: "truncate"}= category.name
+            %span{class: "inline-flex min-w-6 items-center justify-center rounded-full bg-stone-100 px-1.5 py-0.5 text-xs font-medium text-stone-500 dark:bg-white/5"}= category.snippets.count
+      - else
+        %p{class: "rounded-xl border border-dashed border-stone-200 p-3 text-sm text-stone-500 dark:border-white/10"} Add categories to keep snippets organized.
+  %div{class: "mt-8 border-t border-stone-200 pt-6 dark:border-white/10"}
+    %p{class: "px-2 text-xs font-semibold uppercase tracking-widest text-stone-500"} Popular tags
+    %div{class: "mt-3 flex flex-wrap gap-2"}
+      - if tags.any?
+        - tags.each do |tag|
+          = link_to "##{tag.name}", tag_path(tag), class: "font-tag-heading rounded-full border border-stone-200 px-3 py-1 text-xs font-medium tracking-tight text-stone-700 transition hover:border-sky-200 hover:text-sky-700 dark:border-white/10 dark:text-stone-300 dark:hover:border-sky-200/40 dark:hover:text-sky-100"
+      - else
+        %p{class: "text-sm text-stone-500"} Tags will appear after you label snippets.

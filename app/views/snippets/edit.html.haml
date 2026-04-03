@@ -1,0 +1,7 @@
+- content_for :title, "Edit snippet"
+%div{class: "space-y-4"}
+  %div
+    %p{class: "ui-page-kicker"} Edit snippet
+    %h1{class: "ui-page-title"} Refine this snippet.
+    %p{class: "ui-page-copy mt-2"} Update content, labels, and metadata without losing history.
+  = render "form", snippet: @snippet

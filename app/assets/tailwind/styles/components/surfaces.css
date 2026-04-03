@@ -1,0 +1,46 @@
+@layer components {
+  /* Panels define surface hierarchy for cards, shells, dropdowns, and empty states. */
+  .ui-panel {
+    @apply rounded-xl border border-stone-200 bg-white shadow-sm shadow-stone-900/5 dark:border-white/10 dark:bg-white/5 dark:shadow-black/10;
+  }
+
+  .ui-panel-muted {
+    @apply rounded-xl border border-stone-200/80 bg-stone-50/70 shadow-sm;
+  }
+
+  .ui-panel-dropdown {
+    @apply rounded-xl border border-stone-200 bg-white shadow-xl shadow-stone-900/10 dark:border-white/10 dark:bg-stone-900 dark:shadow-black/30;
+  }
+
+  .ui-panel-danger {
+    @apply rounded-xl border border-rose-300/40 bg-rose-50 dark:border-rose-400/20 dark:bg-rose-400/5;
+  }
+
+  .ui-panel-code {
+    @apply rounded-xl border border-stone-200 bg-white p-5 shadow-sm shadow-stone-900/5 dark:border-white/10 dark:bg-white/5 dark:shadow-black/10;
+  }
+
+  .ui-panel-preview {
+    @apply rounded-xl border border-stone-200 bg-white p-6 text-stone-900 shadow-sm shadow-stone-900/5 dark:border-white/10 dark:bg-white dark:shadow-black/10;
+  }
+
+  .ui-panel-table {
+    @apply overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm shadow-stone-900/5 dark:border-white/10 dark:bg-transparent dark:shadow-black/10;
+  }
+
+  .ui-stat-card {
+    @apply rounded-xl border border-stone-200 bg-white p-4 shadow-lg shadow-stone-900/5 dark:border-white/15 dark:bg-stone-900/40 dark:shadow-black/10;
+  }
+
+  .ui-stat-label {
+    @apply text-sm text-stone-500 dark:text-stone-400;
+  }
+
+  .ui-stat-value {
+    @apply mt-2 text-3xl font-semibold text-stone-950 dark:text-white;
+  }
+
+  .ui-empty-state {
+    @apply rounded-xl border border-dashed border-stone-200 bg-white p-8 text-center shadow-sm shadow-stone-900/5 dark:border-white/10 dark:bg-white/5 dark:shadow-black/10;
+  }
+}

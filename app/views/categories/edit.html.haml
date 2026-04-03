@@ -1,0 +1,6 @@
+- content_for :title, "Edit category"
+%div
+  %h1{class: "ui-page-title"} Edit category
+  %p{class: "ui-page-copy mt-2"} Update the label users see in filters and navigation.
+  %div{class: "mt-6"}
+    = render "form", category: @category

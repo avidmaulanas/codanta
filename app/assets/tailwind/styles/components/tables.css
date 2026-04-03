@@ -1,0 +1,21 @@
+@layer components {
+  .ui-table-head {
+    @apply bg-stone-100 text-stone-500 dark:bg-white/5 dark:text-stone-400;
+  }
+
+  .ui-table-body {
+    @apply divide-y divide-stone-200 dark:divide-white/10;
+  }
+
+  .ui-table-row {
+    @apply bg-transparent transition hover:bg-sky-50 dark:hover:bg-sky-200/5;
+  }
+
+  .ui-table-cell {
+    @apply px-4 py-3 align-middle;
+  }
+
+  .ui-table-link {
+    @apply font-medium text-stone-900 transition hover:text-sky-700 dark:text-white dark:hover:text-sky-100;
+  }
+}

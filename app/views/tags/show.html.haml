@@ -1,0 +1,12 @@
+- content_for :title, "##{@tag.name}"
+%div{class: "space-y-6"}
+  %div
+    %p{class: "ui-page-kicker"} Tag view
+    %h1{class: "ui-page-title"}= "##{@tag.name}"
+    %p{class: "ui-page-copy mt-2"} Snippets connected by the same reusable idea.
+  - if @snippets.any?
+    %div{class: "grid gap-4 lg:grid-cols-2"}
+      - @snippets.each do |snippet|
+        = render "snippets/snippet_card", snippet: snippet
+  - else
+    = render "shared/empty_state", title: "No snippets with this tag", body: "Apply this tag to snippets you want to group together later.", action_label: "Browse snippets", action_path: snippets_path

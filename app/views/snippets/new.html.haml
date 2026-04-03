@@ -1,0 +1,7 @@
+- content_for :title, "New snippet"
+%div{class: "space-y-4"}
+  %div
+    %p{class: "ui-page-kicker"} New snippet
+    %h1{class: "ui-page-title"} Save something reusable.
+    %p{class: "ui-page-copy mt-2"} Add code, commands, notes, or templates you want to keep close.
+  = render "form", snippet: @snippet

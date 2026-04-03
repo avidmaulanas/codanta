@@ -1,0 +1,31 @@
+- content_for :title, "Snippets"
+%div{class: "space-y-6"}
+  = form_with url: snippets_path, method: :get, class: "grid gap-3 xl:grid-cols-6" do |form|
+    %div{class: "xl:col-span-2"}
+      / Keep search prominent while reducing the overall toolbar height.
+      %div{class: "ui-filter-search-shell"}
+        %span{class: "text-stone-500"}
+          = app_icon(:search, classes: "h-4 w-4")
+        = form.text_field :q, value: params[:q], placeholder: "Search snippets", class: "w-full border-0 bg-transparent p-0 text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none focus:ring-0 dark:text-white"
+    %div{class: "relative"}
+      = form.select :category_id, options_from_collection_for_select(@categories, :id, :name, params[:category_id]), { include_blank: "All categories" }, class: "ui-select"
+      %span{class: "pointer-events-none absolute inset-y-0 right-3 flex items-center text-stone-500"}
+        = app_icon(:chevron_right, classes: "h-4 w-4 rotate-90")
+    %div{class: "relative"}
+      = form.select :language, options_for_select(@languages.map { |value| [value.titleize, value] }, params[:language]), { include_blank: "All languages" }, class: "ui-select"
+      %span{class: "pointer-events-none absolute inset-y-0 right-3 flex items-center text-stone-500"}
+        = app_icon(:chevron_right, classes: "h-4 w-4 rotate-90")
+    %div{class: "flex items-stretch gap-3 xl:col-span-2"}
+      = custom_checkbox(form: form, field: :favorite, checked: params[:favorite] == "1") do
+        %span Favorites
+      = form.submit "Apply", class: "ui-btn ui-btn-primary min-w-28 self-stretch px-5 py-2.5"
+  - if @selected_tag.present?
+    %p{class: "ui-page-copy"}
+      Filtered by tag
+      %span{class: "font-semibold"}= "##{@selected_tag.name}"
+  - if @snippets.any?
+    %div{class: "grid gap-4 lg:grid-cols-2"}
+      - @snippets.each do |snippet|
+        = render "snippet_card", snippet: snippet
+  - else
+    = render "shared/empty_state", title: "No snippets found", body: "Try broadening your filters or create a new snippet to start your library.", action_label: "Create snippet", action_path: new_snippet_path

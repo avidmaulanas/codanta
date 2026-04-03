@@ -1,0 +1,6 @@
+- if resource.errors.any?
+  %div{class: "rounded-xl border border-rose-200 bg-rose-50 p-4"}
+    %p{class: "text-sm font-semibold text-rose-700"} Please fix the following issues:
+    %ul{class: "mt-2 space-y-1 text-sm text-rose-600"}
+      - resource.errors.full_messages.each do |message|
+        %li= message

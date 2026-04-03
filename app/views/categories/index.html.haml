@@ -1,0 +1,35 @@
+- content_for :title, "Categories"
+%div{class: "space-y-6"}
+  %div
+    %p{class: "ui-page-kicker"} New category
+    %h1{class: "ui-page-title mt-2"} Organize your snippet space.
+    %p{class: "ui-page-copy mt-2"} Group related snippets for faster browsing.
+    %div{class: "mt-6"}
+      = render "form", category: @category
+  %div
+    %div{class: "flex items-center justify-between"}
+      %div
+        %h2{class: "text-2xl font-semibold text-stone-950 dark:text-white"} Saved categories
+        %p{class: "text-sm text-stone-600 dark:text-stone-400"} Use categories as the first level of navigation.
+      = link_to "New snippet", new_snippet_path, class: "ui-btn ui-btn-secondary"
+    - if @categories.any?
+      %div{class: "ui-panel-table mt-5"}
+        %table{class: "min-w-full text-sm"}
+          %thead{class: "ui-table-head"}
+            %tr
+              %th{class: "px-4 py-3 text-left font-semibold"} Category
+              %th{class: "px-4 py-3 text-left font-semibold"} Snippets
+              %th{class: "px-4 py-3 text-right font-semibold"} Actions
+          %tbody{class: "ui-table-body"}
+            - @categories.each do |category|
+              %tr{class: "ui-table-row"}
+                %td{class: "ui-table-cell"}
+                  = link_to category.name, snippets_path(category_id: category.id), class: "ui-table-link"
+                %td{class: "ui-table-cell text-stone-600 dark:text-stone-300"}= pluralize(category.snippets.count, "snippet")
+                %td{class: "ui-table-cell"}
+                  %div{class: "flex justify-end gap-3"}
+                    = link_to "Edit", edit_category_path(category), class: "ui-btn ui-btn-secondary-sm"
+                    = button_to "Delete", category_path(category), method: :delete, form: { data: { confirm: "Delete this category?" } }, class: "ui-btn ui-btn-danger-sm"
+      = pagy_stone_nav(@pagy)
+    - else
+      = render "shared/empty_state", title: "No categories yet", body: "Create a category to keep your snippet list tidy and easy to scan.", action_label: "Create category", action_path: new_category_path

@@ -1,0 +1,4 @@
+- flash.each do |type, message|
+  - tone = type.to_s == "alert" ? "ui-flash-alert" : "ui-flash-notice"
+  %div{class: "ui-flash #{tone}"}
+    = message

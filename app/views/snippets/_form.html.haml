@@ -1,0 +1,42 @@
+= form_with model: snippet, class: "w-full space-y-6" do |form|
+  = render "shared/form_errors", resource: snippet
+  %div{class: "grid gap-6 lg:grid-cols-3"}
+    %div{class: "min-w-0 space-y-6 lg:col-span-2"}
+      %div{class: "space-y-2"}
+        = form.label :title, class: "ui-label"
+        = form.text_field :title, placeholder: "Rails seed command for local setup", class: "ui-input"
+      %div{class: "space-y-2"}
+        = form.label :description, class: "ui-label"
+        = form.text_area :description, rows: 3, placeholder: "A short note about when to use this snippet.", class: "ui-input"
+      %div{class: "space-y-2"}
+        = form.label :content, class: "ui-label"
+        = form.text_area :content, rows: 18, placeholder: "Paste code, commands, SQL, HTML, Markdown, or notes here.", class: "ui-input font-mono text-sm leading-6 dark:text-stone-100"
+    %div{class: "min-w-0 space-y-6"}
+      %div{class: "space-y-2"}
+        = form.label :language, class: "ui-label"
+        %div{class: "relative"}
+          = form.select :language, options_for_select(@languages.map { |value| [value.titleize, value] }, snippet.language), {}, class: "ui-select"
+          %span{class: "pointer-events-none absolute inset-y-0 right-3 flex items-center text-stone-500"}
+            = app_icon(:chevron_right, classes: "h-4 w-4 rotate-90")
+      %div{class: "space-y-2"}
+        = form.label :filename, class: "ui-label"
+        = form.text_field :filename, placeholder: "deploy.rb", class: "ui-input"
+      %div{class: "space-y-2"}
+        = form.label :category_id, "Category", class: "ui-label"
+        %div{class: "relative"}
+          = form.select :category_id, options_from_collection_for_select(@categories, :id, :name, snippet.category_id), { include_blank: "No category" }, class: "ui-select"
+          %span{class: "pointer-events-none absolute inset-y-0 right-3 flex items-center text-stone-500"}
+            = app_icon(:chevron_right, classes: "h-4 w-4 rotate-90")
+      %div{class: "space-y-2"}
+        = form.label :tag_names, "Tags", class: "ui-label"
+        = form.text_field :tag_names, value: snippet.tag_names, placeholder: "rails, auth, sql", class: "ui-input"
+        %p{class: "ui-hint"} Separate tags with commas.
+      %div{class: "flex items-stretch gap-3"}
+        = custom_checkbox(form: form, field: :favorite, checked_value: "1", unchecked_value: "0", box_classes: "ui-panel flex flex-1 cursor-pointer items-center gap-3 px-4 py-2.5 text-sm text-stone-700 dark:text-stone-300") do
+          %div
+            %p{class: "ui-label"} Favorite
+            %p{class: "ui-hint"} Pin this snippet for faster access.
+      %div{class: "border-t border-stone-200 pt-4 dark:border-white/10"}
+        %h3{class: "ui-label"} Preview support
+        %p{class: "mt-2 ui-page-copy"} Markdown and HTML snippets get rendered preview modes on the detail page.
+      = form.submit snippet.persisted? ? "Update snippet" : "Create snippet", class: "ui-btn ui-btn-primary w-full"
