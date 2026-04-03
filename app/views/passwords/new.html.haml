@@ -6,6 +6,7 @@
     %p{class: "ui-page-copy-lg"} Enter the email associated with your account to receive a secure reset link.
   %div{class: "ui-panel-muted p-6"}
     = form_with url: passwords_path, class: "space-y-5" do |form|
+      = bot_protection_fields(:password_reset)
       %div{class: "space-y-2"}
         = form.label :email_address, class: "ui-label"
         = form.email_field :email_address, autofocus: true, placeholder: "Enter your account email", class: "ui-input-auth"

@@ -6,6 +6,8 @@ class SessionsController < ApplicationController
   end
 
   def create
+    return reject_public_form_submission(new_session_path) unless valid_public_form_submission?(:session)
+
     if user = User.authenticate_by(params.permit(:email_address, :password))
       start_new_session_for user
       redirect_to after_authentication_url

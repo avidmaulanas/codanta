@@ -6,6 +6,7 @@
     %p{class: "ui-page-copy-lg"} Access your snippet library and keep coding momentum.
   %div{class: "ui-panel-muted p-6"}
     = form_with url: session_path, class: "space-y-5" do |form|
+      = bot_protection_fields(:session)
       %div{class: "space-y-2"}
         = form.label :email_address, class: "ui-label"
         = form.email_field :email_address, autofocus: true, placeholder: "Enter your work email", class: "ui-input-auth"

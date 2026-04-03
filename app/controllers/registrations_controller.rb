@@ -1,11 +1,14 @@
 class RegistrationsController < ApplicationController
   allow_unauthenticated_access only: %i[new create]
+  rate_limit to: 5, within: 10.minutes, only: :create, with: -> { redirect_to sign_up_path, alert: "Try again later." }
 
   def new
     @user = User.new
   end
 
   def create
+    return reject_public_form_submission(sign_up_path) unless valid_public_form_submission?(:registration)
+
     @user = User.new(user_params)
 
     if @user.save

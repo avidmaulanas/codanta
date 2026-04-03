@@ -7,6 +7,8 @@ class PasswordsController < ApplicationController
   end
 
   def create
+    return reject_public_form_submission(new_password_path) unless valid_public_form_submission?(:password_reset)
+
     if user = User.find_by(email_address: params[:email_address])
       PasswordsMailer.reset(user).deliver_later
     end
